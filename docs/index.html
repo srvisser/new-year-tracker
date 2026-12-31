@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Year tracker</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16245c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="New Year"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--night:#16245c;--deep:#0e1840;--line:#33437f;--ink:#f3f1ff;--dim:#b4bde6;--sun:#ffc933;--sunt:#2a1c00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:500 17px/1.4 Gabarito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:680px;margin:auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+header{background:var(--deep);padding:calc(20px + env(safe-area-inset-top)) 0 24px}
+h1{font-size:17px;font-weight:500;color:var(--dim);margin:0}
+#next{font-size:27px;font-weight:800;line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+#count{font-weight:800;font-size:clamp(64px,21vw,136px);line-height:1;color:var(--sun);display:flex;margin-left:-.04em}
+#count span{width:.62em;text-align:center}#count .c{width:.3em}
+#count.long{font-size:clamp(44px,14.5vw,100px)}
+#count.word{font-size:clamp(34px,10vw,64px)}#count.word span{width:auto}
+#track{position:relative;height:18px;margin:22px 0 8px;border-radius:9px;background:var(--line);overflow:hidden}
+#fill{position:absolute;inset:0 auto 0 0;background:var(--sun)}
+#track i{position:absolute;top:0;width:2px;height:100%;background:var(--deep)}
+#sum,#mine{margin:0;color:var(--dim)}#mine b{color:var(--ink);font-variant-numeric:tabular-nums}
+button{font:inherit;color:var(--ink);background:var(--night);border:0;border-radius:22px;min-height:44px;padding:0 18px;margin-top:16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sun);color:var(--sunt)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h2{font-size:21px;font-weight:800;margin:28px 0 8px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+li b{font-variant-numeric:tabular-nums;font-weight:800}li small{display:block;color:var(--dim);font-size:14px;font-weight:500}
+.you{color:var(--sun)}
+#in li{border:0;background:var(--sun);color:var(--sunt);padding:12px 14px;margin:0 -14px}#in li small,#in .you{color:inherit}
+#in li:first-child{border-radius:16px 16px 0 0}#in li:last-child{border-radius:0 0 16px 16px}#in li:only-child{border-radius:16px}
+footer{color:var(--dim);font-size:14px;padding:28px 0 calc(36px + env(safe-area-inset-bottom))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bit{position:fixed;top:-20px;width:9px;height:15px;pointer-events:none;animation:drop 4s linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(800deg)}}
+@media (prefers-reduced-motion:reduce){.bit{display:none}}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="w">
+<h1 id="lead">Next to reach midnight</h1>
+<div id="next"></div>
+<div id="count" role="timer" aria-live="off"></div>
+<div id="track" aria-hidden="true"><div id="fill"></div></div>
+<p id="sum"></p><p id="mine"></p>
+<button id="wake" aria-pressed="false" hidden>Keep screen on</button>
+<div id="say" class="sr" aria-live="polite"></div>
+</div></header>
+<main class="w">
+<section id="ups"><h2>Coming up</h2><ol id="up"></ol></section>
+<section id="ins"><h2 id="inh"></h2><ol id="in"></ol></section>
+<footer>Times are shown in your own time zone. The countdown follows this device's clock.</footer>
+</main>
+<script src="app.js?v=1"></script>
+</body></html>
